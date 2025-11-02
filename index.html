@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>US</title>
+    <style>
+        body {
+            background-color: rgb(85, 2, 19);
+            text-align: center;
+            font-size: medium;
+            color: rgb(199, 154, 192);
+        }
+
+        input[type="text"] {
+            width: 300px;
+            height: 40px;
+            font-size: 16px;
+            padding: 5px;
+            border-radius: 8px;
+            border: 2px solid #6d5468;
+            background-color: rgb(147, 51, 72); /* لون الصندوق */
+        }
+
+        button {
+            margin: 25px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: rgb(1, 1, 57);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            color: white;
+        }
+
+        button:hover {
+            background-color: rgb(190, 160, 178);
+        }
+    </style>
+</head>
+<body>
+    <h1>Feelings Review</h1>
+    <img src="https://i.postimg.cc/7PgyprTt/download-6.jpg" alt="welcome" width="300">
+
+    <div>
+        <input type="text" id="text" placeholder="Drop your feelings">
+    </div>
+    <button onclick="savandgo()">share</button>
+    <button class="last-btn"onclick="goToPage4()">last feelings</button>
+  <script>
+   function savandgo() {
+    
+    const textvalue = document.getElementById("text").value.trim();
+    if(textvalue === ""){
+        alert("drop it first");
+        return;
+    }
+    const feelings = JSON.parse(localStorage.getItem("allfeelings") || "[]");
+    feelings.push(textvalue);
+    localStorage.setItem("allfeelings", JSON.stringify(feelings));
+    window.location.href = "nov2.html";
+}
+
+
+function goToPage4() {
+    window.location.href = "nov4.html";
+}
+
+  </script>      
+  
+</body>
+</html>

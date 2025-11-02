@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>aug</title>
+<style>
+  body {
+    background-color: rgb(85, 2, 19);
+    text-align: center;
+    font-size: medium;
+    color: rgb(199, 154, 192);
+    font-family: Arial, sans-serif;
+  }
+  .option {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background-color: rgb(1, 1, 57);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  .option:hover {
+    background-color: rgb(190, 160, 178);
+  }
+</style>
+</head>
+<body>
+  <h1>welcome meto</h1>
+  <p>do you know that i love u more than you know?</p>
+
+  <button class="option" onclick="goNext('yes')">yes</button>
+  <button class="option" onclick="goNext('no')">no</button>
+
+  <script>
+    function goNext(answer) {
+      if (answer === 'yes') {
+        
+        window.location.href = 'nov3.html';
+      } else if (answer === 'no') {
+        
+        window.location.href = 'nov3_no.html';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Last Feelings</title>
+<style>
+    body {
+        background-color: rgb(85, 2, 19);
+        color: rgb(199, 154, 192);
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .feeling-box {
+        display: inline-block;
+        padding: 15px 20px;
+        margin: 10px;
+        border-radius: 12px;
+        background-color: rgb(147, 51, 72);
+        color: white;
+        font-size: 16px;
+        max-width: 200px;
+        word-wrap: break-word;
+        transition: transform 0.2s;
+    }
+
+    .feeling-box:hover {
+        transform: scale(1.1);
+    }
+
+    .btn-clear {
+        margin: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background-color: rgb(1, 1, 57);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-clear:hover {
+        background-color: rgb(190, 160, 178);
+    }
+</style>
+</head>
+<body>
+<h1>Last Feelings</h1>
+
+<!-- زر حذف الرسائل -->
+<button class="btn-clear" onclick="clearFeelings()">حذف الرسائل</button>
+
+<div id="container"></div>
+
+<script>
+function displayFeelings() {
+    const feelings = JSON.parse(localStorage.getItem("allfeelings") || "[]");
+    const container = document.getElementById("container");
+    container.innerHTML = "";
+
+    feelings.forEach((text) => {
+        const box = document.createElement("div");
+        box.className = "feeling-box";
+        box.textContent = text;
+
+        const x = Math.random() * (window.innerWidth - 220);
+        const y = Math.random() * (window.innerHeight - 100);
+        box.style.position = "absolute";
+        box.style.left = x + "px";
+        box.style.top = y + "px";
+
+        container.appendChild(box);
+    });
+}
+
+// حذف كل الرسائل
+function clearFeelings() {
+    localStorage.removeItem("allfeelings"); // مسح البيانات من التخزين
+    displayFeelings(); // إعادة عرض الصفحة فارغة
+}
+
+// عرض النصوص عند تحميل الصفحة
+window.onload = displayFeelings;
+</script>
+</body>
+</html>
